@@ -18,8 +18,8 @@
 
 
 
-<a href="https://www.npmjs.com/package/@devlander/utils">
-  <img src="https://img.shields.io/npm/dm/@devlander/utils.svg" alt="npm downloads">
+<a href="https://github.com/Devlander-Software/utils/pkgs/npm/utils">
+  <img src="https://img.shields.io/badge/GitHub%20Packages-%40devlander--software%2Futils-blue" alt="GitHub Packages">
 </a>
 <br/>
 
@@ -115,8 +115,24 @@ The Devlander JavaScript Utils Collection is an evolving library of JavaScript u
 
 Dive into our utility functions with ease. Each utility is documented with parameters, return values, and usage examples to get you started quickly. Whether you're merging objects, checking JSON validity, or filtering data, our collection is designed to enhance your development process with minimal effort.
 
-- **Installation**: `npm install @devlander/utils`
+- **Installation**: `npm install @devlander-software/utils`, after the one-time setup below
 - **Usage**: Import utilities as needed in your project. Example usage is provided for each function to illustrate its application.
+
+### Installing from GitHub Packages
+
+This package was published to npm as `@devlander/utils` up to 1.0.8. It is now `@devlander-software/utils` on GitHub Packages, which needs a token for every install, including public packages.
+
+1. Create a classic personal access token with the `read:packages` scope.
+2. Export it as `NODE_AUTH_TOKEN`, and add these lines to your project's `.npmrc`:
+
+   ```ini
+   @devlander-software:registry=https://npm.pkg.github.com
+   //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+   ```
+
+3. Run `npm install @devlander-software/utils`.
+
+To keep existing `@devlander/utils` imports, install it under the old name: `npm install @devlander/utils@npm:@devlander-software/utils`.
 
 ## Changelog
 
@@ -237,16 +253,16 @@ The release process uses **dual-layer version checking**:
 
 1. **Local Check** (before pushing tag):
    ```bash
-   npm view @devlander/utils@1.0.2 version
+   npm view @devlander-software/utils@1.0.2 version --registry=https://npm.pkg.github.com
    ```
    - If version exists → Stops and shows warning
    - If version is new → Proceeds with tag push
 
 2. **GitHub Action Check** (after tag push):
-   - Extracts version from git tag (`v1.0.2` → `1.0.2`)
-   - Checks npm registry for existing version
+   - Reads the version from `package.json` and checks that the git tag matches it
+   - Checks GitHub Packages for existing version
    - Only publishes if version is new
-   - Creates GitHub release regardless
+   - Creates a GitHub release when a tag was pushed
 
 ### Current Status
 

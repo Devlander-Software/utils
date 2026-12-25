@@ -14,7 +14,7 @@ import {
   flattenArray,
   shuffleArray,
   generateAllowedOrigins
-} from '@devlander/utils';
+} from '@devlander-software/utils';
 
 export default function App() {
   // Test string manipulation
@@ -48,7 +48,7 @@ export default function App() {
 
   return (
     <ScrollView style={styles.container}>
-      <Text style={styles.title}>@devlander/utils Test</Text>
+      <Text style={styles.title}>@devlander-software/utils Test</Text>
       
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>String Manipulation</Text>

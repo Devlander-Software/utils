@@ -9,6 +9,9 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
 
     steps:
       # Checkout the repository
@@ -21,7 +24,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "18"
-          registry-url: "https://registry.npmjs.org/"
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@devlander-software"
 
       # Enable Corepack
       - name: Enable Corepack
@@ -35,19 +39,24 @@ jobs:
       - name: Install dependencies
         run: yarn install --immutable
 
-      # Extract version from git tag
-      - name: Extract version from tag
+      # Read the version from package.json, and check that a pushed tag matches it
+      - name: Read version
         run: |
-          VERSION=${GITHUB_REF#refs/tags/v}
-          echo "VERSION=$VERSION" >> $GITHUB_ENV
-          echo "Extracted version: $VERSION"
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version $VERSION"
+            exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
-      # Check if version already exists on npm
-      - name: Check if version exists on npm
+      # Check if version already exists on GitHub Packages
+      - name: Check if version exists on GitHub Packages
         id: version-check
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if npm view @devlander/utils@${{ env.VERSION }} version >/dev/null 2>&1; then
-            echo "Version ${{ env.VERSION }} already exists on npm"
+          if npm view @devlander-software/utils@${{ env.VERSION }} version --registry=https://npm.pkg.github.com >/dev/null 2>&1; then
+            echo "Version ${{ env.VERSION }} already exists on GitHub Packages"
             echo "exists=true" >> $GITHUB_OUTPUT
           else
             echo "Version ${{ env.VERSION }} is new and will be published"
@@ -58,29 +67,26 @@ jobs:
       - name: Generate changelog
         run: yarn changelog
 
-      # Set up .npmrc for authentication
-      - name: Set up .npmrc for authentication
-        run: |
-          echo "//registry.npmjs.org/:_authToken=${{ secrets.NPM_TOKEN }}" > ~/.npmrc
-          echo "registry=https://registry.npmjs.org/" >> ~/.npmrc
-
-      # Publish to npm (only if version doesn't exist)
-      - name: Publish to npm
+      # Publish to GitHub Packages (only if version doesn't exist)
+      - name: Publish to GitHub Packages
         if: steps.version-check.outputs.exists == 'false'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo "Publishing version ${{ env.VERSION }} to npm..."
-          yarn start-publish --non-interactive --access public
+          echo "Publishing version ${{ env.VERSION }} to GitHub Packages..."
+          yarn start-publish
           echo "Successfully published version ${{ env.VERSION }}"
 
       # Skip publish if version exists
       - name: Skip publish - version already exists
         if: steps.version-check.outputs.exists == 'true'
         run: |
-          echo "Skipping npm publish - version ${{ env.VERSION }} already exists"
+          echo "Skipping publish - version ${{ env.VERSION }} already exists"
           echo "This is normal if the tag was pushed multiple times"
 
       # Create GitHub release with changelog
       - name: Create GitHub release
+        if: github.ref_type == 'tag'
         uses: actions/create-release@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

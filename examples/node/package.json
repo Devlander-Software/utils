@@ -12,6 +12,6 @@
     "typescript": "^5.0.0"
   },
   "dependencies": {
-    "@devlander/utils": "../../package.tgz"
+    "@devlander-software/utils": "../../package.tgz"
   }
 }

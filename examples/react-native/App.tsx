@@ -43,7 +43,7 @@ import {
   log,
   logError,
   waitFor,
-} from "@devlander/utils";
+} from "@devlander-software/utils";
 
 export default function App() {
   const [testResults, setTestResults] = useState<Record<string, boolean>>({});

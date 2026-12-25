@@ -12,9 +12,9 @@ import {
   flattenArray,
   shuffleArray,
   generateAllowedOrigins
-} from '@devlander/utils';
+} from '@devlander-software/utils';
 
-console.log('--- @devlander/utils Node.js CLI Test ---');
+console.log('--- @devlander-software/utils Node.js CLI Test ---');
 
 // String manipulation
 console.log('Capitalize:', capitalize('hello world'));

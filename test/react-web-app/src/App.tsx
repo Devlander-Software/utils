@@ -13,7 +13,7 @@ import {
   flattenArray,
   shuffleArray,
   generateAllowedOrigins
-} from '@devlander/utils';
+} from '@devlander-software/utils';
 import './App.css';
 
 function App() {
@@ -59,7 +59,7 @@ function App() {
 
   return (
     <div className="app">
-      <h1>@devlander/utils Test - React Web</h1>
+      <h1>@devlander-software/utils Test - React Web</h1>
       
       <section className="test-section">
         <h2>String Manipulation</h2>

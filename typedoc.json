@@ -9,7 +9,7 @@
   "includeVersion": true,
   "cleanOutputDir": true,
   "readme": "README.md",
-  "name": "@devlander/utils – Cross-Platform JavaScript Utility Functions",
+  "name": "@devlander-software/utils – Cross-Platform JavaScript Utility Functions",
   "theme": "default",
   "categorizeByGroup": true,
   "categoryOrder": [

@@ -42,7 +42,7 @@ import {
   log,
   logError,
   waitFor
-} from '@devlander/utils';
+} from '@devlander-software/utils';
 
 async function runComprehensiveTests() {
   const results: Record<string, boolean> = {};

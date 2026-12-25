@@ -14,7 +14,7 @@ import {
   flattenArray,
   shuffleArray,
   generateAllowedOrigins
-} from '@devlander/utils';
+} from '@devlander-software/utils';
 
 interface HomeProps {
   serverSideResults: {
@@ -61,7 +61,7 @@ export default function Home({ serverSideResults }: HomeProps) {
   return (
     <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px' }}>
       <h1 style={{ textAlign: 'center', color: '#333', marginBottom: '30px' }}>
-        @devlander/utils Test - Next.js
+        @devlander-software/utils Test - Next.js
       </h1>
       
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
