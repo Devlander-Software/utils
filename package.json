@@ -1,5 +1,5 @@
 {
-  "name": "@devlander/utils",
+  "name": "@devlander-software/utils",
   "description": "Comprehensive JavaScript and TypeScript utilities for seamless development. Includes object manipulation, data validation, and more.",
   "version": "1.0.8",
   "browser": "dist/umd/index.js",
@@ -35,7 +35,7 @@
     "release:patch:check": "npm version patch && npm run check-version-exists && git push --follow-tags",
     "release:minor:check": "npm version minor && npm run check-version-exists && git push --follow-tags",
     "release:major:check": "npm version major && npm run check-version-exists && git push --follow-tags",
-    "check-version-exists": "node -e \"const pkg=require('./package.json'); const {execSync}=require('child_process'); try{execSync('npm view @devlander/utils@'+pkg.version+' version',{stdio:'ignore'}); console.log('⚠️  Version '+pkg.version+' already exists on npm!'); process.exit(1);}catch(e){console.log('✅ Version '+pkg.version+' is new and ready to publish');}\""
+    "check-version-exists": "node -e \"const pkg=require('./package.json'); const {execSync}=require('child_process'); try{execSync('npm view @devlander-software/utils@'+pkg.version+' version --registry=https://npm.pkg.github.com',{stdio:'ignore'}); console.log('⚠️  Version '+pkg.version+' already exists on GitHub Packages!'); process.exit(1);}catch(e){console.log('✅ Version '+pkg.version+' is new and ready to publish');}\""
   },
   "packageManager": "yarn@3.6.3",
   "repository": {
@@ -69,6 +69,9 @@
     "typings",
     "docs"
   ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "devDependencies": {
     "@babel/core": "^7.23.3",
     "@babel/plugin-proposal-class-properties": "^7.18.6",
@@ -126,8 +129,5 @@
     "commitizen": {
       "path": "cz-conventional-changelog"
     }
-  },
-  "dependencies": {
-    "@devlander/utils": "^0.0.3"
   }
 }

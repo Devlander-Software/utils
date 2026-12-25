@@ -1,7 +1,7 @@
 # Utils Package Guidelines
 
 ## 🎯 Purpose
-The `@devlander/utils` package is a **generic, reusable utility library** that provides common JavaScript/TypeScript functions that can be used across any project. It should be completely framework-agnostic and business-logic-free.
+The `@devlander-software/utils` package is a **generic, reusable utility library** that provides common JavaScript/TypeScript functions that can be used across any project. It should be completely framework-agnostic and business-logic-free.
 
 ## ✅ What Belongs in Utils Package
 

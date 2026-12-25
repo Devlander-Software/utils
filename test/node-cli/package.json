@@ -9,7 +9,7 @@
     "test": "jest"
   },
   "dependencies": {
-    "@devlander/utils": "file:../../"
+    "@devlander-software/utils": "file:../../"
   },
   "devDependencies": {
     "@types/node": "^20.8.0",

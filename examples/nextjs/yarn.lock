@@ -5,10 +5,9 @@ __metadata:
   version: 6
   cacheKey: 8
 
-"@devlander/utils@file:../../package.tgz::locator=nextjs-example%40workspace%3A.":
+"@devlander-software/utils@file:../../package.tgz::locator=nextjs-example%40workspace%3A.":
   version: 0.0.1
-  resolution: "@devlander/utils@file:../../package.tgz::locator=nextjs-example%40workspace%3A."
-  checksum: 3e8f3889060cc6b7c40425198f1972015c5e4b0da2c3410bf0f2a6d94f5e4b4e377afa16d0c152858306b20635f6149d2f2b304e412db394fd775c31fde786fe
+  resolution: "@devlander-software/utils@file:../../package.tgz::locator=nextjs-example%40workspace%3A."
   languageName: node
   linkType: hard
 
@@ -256,7 +255,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "nextjs-example@workspace:."
   dependencies:
-    "@devlander/utils": ../../package.tgz
+    "@devlander-software/utils": ../../package.tgz
     "@types/node": ^18.0.0
     "@types/react": ^18.0.0
     "@types/react-dom": ^18.0.0
